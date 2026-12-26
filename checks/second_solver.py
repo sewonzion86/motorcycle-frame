@@ -6,11 +6,11 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import splu
 
-HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 E, G, DENSITY, YIELD = 210e9, 210e9 / 2.6, 7850.0, 355e6
 
 
-def tubes(path=HERE / "cad" / "members.csv"):
+def tubes(path=ROOT / "cad" / "members.csv"):
     out = []
     for r in csv.DictReader(open(path)):
         a, b = (np.array([float(r[k + e]) for k in "xyz"]) / 1000 for e in "ab")
@@ -109,7 +109,7 @@ class Frame:
         return 6 * self.index[node] + direction
 
 
-def deck(path=HERE / "calculix" / "brake_two_up.inp"):
+def deck(path=ROOT / "calculix" / "frame_brake_2up.inp"):
     block, points, loads, held = None, {}, [], []
     for line in open(path):
         line = line.strip()
@@ -136,3 +136,12 @@ def braking(pieces=4):
     for n, d, f in loads:
         vector[6 * find(n) + d] += f
     return frame, vector, np.array([6 * find(n) + d for n, d in held])
+
+
+if __name__ == "__main__":
+    frame, loads, held = braking()
+    moved, _ = frame.solve(loads, held)
+    stress = frame.stress(moved).max()
+    travel = np.linalg.norm(moved.reshape(-1, 6)[:, :3], axis=1).max()
+    print(f"{len(frame.members)} tubes, {frame.mass():.2f} kg")
+    print(f"highest stress {stress / 1e6:.1f} MPa, safety factor {YIELD / stress:.2f}, largest displacement {1000 * travel:.4f} mm")

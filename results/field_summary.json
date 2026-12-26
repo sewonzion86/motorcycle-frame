@@ -1,0 +1,53 @@
+{
+ "static_solo": {
+  "title": "Static 1 g, solo rider",
+  "max_vm": 31.053950662714094,
+  "min_fos": 11.431717782247976,
+  "max_u_mm": 0.1682095574535972,
+  "note": ""
+ },
+ "static_2up": {
+  "title": "Static 1 g, rider + pillion + luggage",
+  "max_vm": 33.964160621817854,
+  "min_fos": 10.452194121704736,
+  "max_u_mm": 0.1379142319537151,
+  "note": ""
+ },
+ "brake_solo": {
+  "title": "Hard braking, solo, 1.00 g",
+  "max_vm": 70.62155664882667,
+  "min_fos": 5.026793755981278,
+  "max_u_mm": 0.2264484141157956,
+  "note": ""
+ },
+ "brake_2up": {
+  "title": "Hard braking, 2-up + luggage, 1.01 g",
+  "max_vm": 100.14429150644717,
+  "min_fos": 3.544885031985528,
+  "max_u_mm": 0.3205580305347691,
+  "note": ""
+ },
+ "maxload": {
+  "title": "Static at the first-yield payload (3550 kg)",
+  "max_vm": 353.99731420898365,
+  "min_fos": 1.0028324672272073,
+  "max_u_mm": 4.295896890683909,
+  "note": ""
+ },
+ "crash_front": {
+  "title": "Frontal crash load at first yield (4.90 g barrier deceleration)",
+  "max_vm": 354.9999999999998,
+  "min_fos": 1.0000000000000007,
+  "max_u_mm": 1.3014000371898888,
+  "note": "linear elastic, scaled so the hottest surface point just reaches yield; above this the head region crushes"
+ },
+ "crash_side": {
+  "title": "Side impact load at first yield (17.8 kN on the left lower frame / peg hanger)",
+  "max_vm": 354.9999999999964,
+  "min_fos": 1.00000000000001,
+  "max_u_mm": 3.2721526965182393,
+  "note": "struck nodes FP_L, D2_L, D1_L, P_L, PT_L; full 3D inertia relief; linear elastic"
+ },
+ "frontal_first_yield_g": 4.899902598049987,
+ "side_first_yield_kN": 17.825059267524885
+}

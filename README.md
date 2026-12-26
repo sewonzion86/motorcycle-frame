@@ -26,16 +26,19 @@ The complete study with all stress fields is in [reports/motorcycle-frame-report
 
 ![Highest stress against braking and load](images/stress_map.png)
 
-![Frontal crash at 50 km/h](images/frontal_crash_50.png)
+![Frontal crash at 50 km/h, slowed down](images/frontal_crash_50.gif)
+
+*Frontal crash at 50 km/h, slowed down about 20 times. The fork folds first, then the steering head is pushed back onto the engine.*
 
 ## How it was checked
 
 | Check | Result |
 |---|---|
-| Exact formulas for a cantilever and a twisted bar | equal |
+| Exact formulas for a cantilever, a twisted bar and a buckling column | equal within 0.001% |
 | The same frame in the open program CalculiX | largest displacement 0.3201 mm against 0.3206 mm |
-| Hand calculation of the fork and the steering bearings | within 2% in braking |
-| Twice as many elements | highest stress changes by less than 0.5% |
+| Hand calculation of the fork and the steering bearings | within about 10% |
+| A second solver, written from the table of tubes alone | same stress, 101.6 against 101.5 MPa |
+| Energy balance of the frontal crash | closes within 0.4% |
 
 GitHub runs CalculiX and all tests on every change.
 
@@ -43,32 +46,36 @@ GitHub runs CalculiX and all tests on every change.
 
 ```
 pip install -r requirements.txt
-python run_checks.py
-python hand_checks.py
-python stiffness.py
+python handcalc/handcalcs.py
+python model/run_cases.py
+python model/suspension.py
+python model/crash_dynamics.py
+python model/side_impact.py
 python -m pytest
 ```
 
-`compare_calculix.py` needs CalculiX (`sudo apt install calculix-ccx`). `draw_stress.py` needs `pip install pyvista`.
+Run the hand calculation first, because the other programs read its results. The pictures appear in `figures/`. `model/ccx_crosscheck.py` needs CalculiX (`sudo apt install calculix-ccx`).
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `frame.py` | The finite-element program: tubes that stretch, bend and twist |
-| `run_checks.py` | Hard braking case and stiffness of the frame |
-| `hand_checks.py` | Wheel loads, fork force and bearing forces by hand |
-| `stiffness.py` | Stiffness of the frame at the steering head |
-| `compare_calculix.py` | Runs CalculiX and compares every point |
-| `test_frame.py` | 10 tests |
-| `cad/` | Table of all 54 tubes, STEP and STL model, and a SolidWorks macro that draws the sketch |
-| `calculix/`, `ansys/` | The hard braking case as input files for CalculiX and ANSYS |
-| `viewer/` | The frame in 3D, and the frontal crash as an animation. Download a file and open it in a browser |
-| `results/` | The four riding cases and the frontal crash from the original run, with the crash settings |
+| `handcalc/handcalcs.py` | Wheel loads, fork force, bearing forces and crash pulses by hand |
+| `model/beamfe.py` | The finite-element solver: tubes that stretch, bend, twist and buckle |
+| `model/frame_model.py`, `bike.py` | The frame with its 54 tubes, the masses of the motorcycle and the loads |
+| `model/run_cases.py` | Riding cases, largest load, fatigue, buckling and the first tube to fail in a crash |
+| `model/suspension.py` | Sag, travel and stiffness |
+| `model/crash_dynamics.py`, `side_impact.py` | The two crash models over time |
+| `model/ccx_crosscheck.py`, `verify_solver.py` | Checks against CalculiX and exact solutions |
+| `model/contour_atlas.py`, `field_contours.py`, `crash_animate.py`, `side_animate.py`, `viewer3d.py` | Pictures, animations and 3D views |
+| `model/export_cad.py` | Writes the table of tubes, the STL model, the SolidWorks sketch and the ANSYS file |
+| `checks/second_solver.py` | The braking case solved again from the table of tubes |
+| `test_frame.py` | 9 tests |
+| `cad/`, `calculix/`, `ansys/` | STEP and STL model, SolidWorks sketch, and the hard braking case as input files |
+| `3d/` | The frame in 3D, and the frontal crash as a 3D animation. Download a file and open it in a browser |
+| `results/` | All results as JSON |
 
-## What is rebuilt here
-
-The original program is not part of this repository. `frame.py` was written again from the table of tubes and the input file. It gives the same mass, stiffness and stress as the original run. The crash and suspension calculations are described in the report. Their settings and results are in `results/`, but their code is not included yet. The ANSYS file is there for a further check. I have no result from it to show.
+The ANSYS file is there for a further check. I have no result from it to show. The second solver was added for this repository.
 
 ## Limits
 

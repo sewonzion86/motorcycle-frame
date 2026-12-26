@@ -1,0 +1,73 @@
+{
+ "fork": {
+  "k": 16000.0,
+  "preload": 300.0,
+  "A_air": 0.0020357520395261858,
+  "L_air": 0.2,
+  "travel": 0.15
+ },
+ "shock": {
+  "k": 80000.0,
+  "preload": 900.0,
+  "lever": 2.292678755091045,
+  "travel_wheel": 0.15,
+  "stroke": 0.06542565096261964
+ },
+ "sag": [
+  {
+   "config": "bike only",
+   "fork_N": 572.1772594167097,
+   "shock_N": 1285.4683274606934,
+   "front_sag_mm": 15.897810353202424,
+   "front_sag_pct": 10.598540235468283,
+   "rear_sag_mm": 11.046938064120122,
+   "rear_sag_pct": 7.364625376080082
+  },
+  {
+   "config": "solo rider",
+   "fork_N": 825.7780170259948,
+   "shock_N": 2448.3136404268016,
+   "front_sag_mm": 30.5379165833689,
+   "front_sag_pct": 20.358611055579267,
+   "rear_sag_mm": 44.372322370302534,
+   "rear_sag_pct": 29.581548246868362
+  },
+  {
+   "config": "rider+pillion",
+   "fork_N": 900.0751139818396,
+   "shock_N": 3948.692374124878,
+   "front_sag_mm": 34.789893636357,
+   "front_sag_pct": 23.193262424237997,
+   "rear_sag_mm": 87.37090296205233,
+   "rear_sag_pct": 58.24726864136822
+  },
+  {
+   "config": "2-up + luggage",
+   "fork_N": 893.4709275857645,
+   "shock_N": 4415.090137905755,
+   "front_sag_mm": 34.41268447921429,
+   "front_sag_pct": 22.94178965280953,
+   "rear_sag_mm": 100.73715601758218,
+   "rear_sag_pct": 67.15810401172145
+  }
+ ],
+ "preload_for_2up_33pct": 2687.852952492596,
+ "bottom_out": {
+  "fork_force_at_full_travel_N": 3930.2930782858643,
+  "shock_force_at_full_stroke_N": 6134.052077009571,
+  "solo_vertical_g_front": 4.75950315611531,
+  "solo_vertical_g_rear": 2.5054192304954253,
+  "solo_decel_bottom_g": 1.5858377955973748,
+  "solo_stoppie_g": 1.0248663429182254,
+  "2up_vertical_g_front": 4.39890426978509,
+  "2up_vertical_g_rear": 1.389337903737382,
+  "2up_decel_bottom_g": 1.001656939433056,
+  "2up_stoppie_g": 1.0647740777842825
+ },
+ "stress_map_max_MPa": 147.31573383153747,
+ "stiffness": {
+  "torsional_kNm_per_deg": 2.45659098633159,
+  "lateral_N_per_mm": 2087.652068151074,
+  "longitudinal_N_per_mm": 4534.609728876082
+ }
+}

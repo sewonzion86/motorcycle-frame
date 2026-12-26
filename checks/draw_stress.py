@@ -3,9 +3,9 @@ from pathlib import Path
 import numpy as np
 import pyvista as pv
 
-from frame import YIELD, braking
+from second_solver import YIELD, braking
 
-IMAGES = Path(__file__).resolve().parent / "images"
+IMAGES = Path(__file__).resolve().parents[1] / "images"
 
 
 def picture(name="stress_braking.png", scale=60):

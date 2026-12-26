@@ -15,5 +15,8 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq calculix-ccx
       - run: pip install -q -r requirements.txt
       - run: python -m pytest -q
-      - run: python run_checks.py
-      - run: python compare_calculix.py
+      - run: python handcalc/handcalcs.py
+      - run: python model/run_cases.py
+      - run: python model/suspension.py
+      - run: python model/side_impact.py
+      - run: python model/crash_dynamics.py

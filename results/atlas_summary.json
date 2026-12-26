@@ -1,0 +1,38 @@
+{
+ "static_solo": {
+  "title": "Static 1 g, solo rider",
+  "max_vm": 31.057060682569354,
+  "min_fos": 11.430573022618406,
+  "max_u_mm": 0.1682095574535972
+ },
+ "static_2up": {
+  "title": "Static 1 g, rider + pillion + luggage",
+  "max_vm": 33.97040561460793,
+  "min_fos": 10.450272629283624,
+  "max_u_mm": 0.1379142319537151
+ },
+ "brake_solo": {
+  "title": "Hard braking solo, 1.00 g",
+  "max_vm": 71.50921689120077,
+  "min_fos": 4.964395016940577,
+  "max_u_mm": 0.2264484141157956
+ },
+ "brake_2up": {
+  "title": "Hard braking 2-up, 1.01 g",
+  "max_vm": 101.54673691960458,
+  "min_fos": 3.4959272032646065,
+  "max_u_mm": 0.3205580305347691
+ },
+ "maxload": {
+  "title": "Static at first-yield payload (3550 kg)",
+  "max_vm": 354.99605489962585,
+  "min_fos": 1.0000111130822997,
+  "max_u_mm": 4.295896890683909
+ },
+ "crash_qs": {
+  "title": "Quasi-static frontal crash, 14 g (linear)",
+  "max_vm": 1008.0086460857189,
+  "min_fos": 0.35217951887469384,
+  "max_u_mm": 3.6916605305644485
+ }
+}

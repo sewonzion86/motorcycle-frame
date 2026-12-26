@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Frontal crash - 3D animation</title>
+<style>
+html,body{margin:0;height:100%;background:#15171c;color:#e8e8e8;font:13px 'Segoe UI',Arial,sans-serif;overflow:hidden}
+#ui{position:absolute;top:10px;left:10px;background:rgba(30,33,40,.93);padding:10px 12px;border-radius:8px;width:320px}
+#ui h3{margin:0 0 6px;font-size:14px} select,input[type=range]{width:100%} button{padding:4px 12px;margin-right:6px}
+label{display:block;margin-top:7px} #bar{height:11px;border-radius:3px;margin-top:6px;
+background:linear-gradient(90deg,#30123b,#4662d7,#36aaf9,#1ae4b6,#72fe5e,#c8ef34,#faba39,#f66b19,#ca2a04,#7a0403)}
+#ticks{display:flex;justify-content:space-between;font-size:11px} #info{margin-top:8px;font-size:12px;line-height:1.55}
+#hint{position:absolute;bottom:8px;left:10px;font-size:11px;color:#999}
+</style></head><body><canvas id="c"></canvas>
+<div id="ui"><h3>Frontal crash into a rigid wall &middot; full bike &middot; multibody + FEA</h3>
+<label>Impact speed<select id="sp"><option value="30">30 km/h</option><option value="50">50 km/h</option></select></label>
+<div style="margin-top:8px"><button id="play">&#9654; play</button><button id="rst">&#8634; restart</button>
+<label style="display:inline">speed <select id="slow" style="width:auto"><option value="0.05">1/20</option><option value="0.1" selected>1/10</option><option value="0.25">1/4</option></select></label></div>
+<label>time: <span id="tv"></span> ms<input id="tt" type="range" min="0" max="100" value="0"></label>
+<div id="bar"></div><div id="ticks"><span>0</span><span>frame von Mises [MPa], capped at yield</span><span>355</span></div>
+<div id="info"></div></div>
+<div id="hint">drag: rotate &middot; right/shift-drag: pan &middot; wheel: zoom &middot; double-click: reset view &middot; dotted = tube has yielded</div>
+<script>
+const D=__DATA__;
+const cv=document.getElementById('c'),g=cv.getContext('2d');let W,H;
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';draw()}
+addEventListener('resize',rs);
+let yaw=-0.9,pitch=0.3,zoom=0.85,pan=[0,0],playing=false,fi=0,last=null,tacc=0;
+const sp=document.getElementById('sp'),tt=document.getElementById('tt');
+const turbo=[[48,18,59],[70,98,215],[54,170,249],[26,228,182],[114,254,94],[200,239,52],[250,186,57],[246,107,25],[202,42,4],[122,4,3]];
+function col(t){t=Math.max(0,Math.min(1,t))*(turbo.length-1);const i=Math.min(Math.floor(t),turbo.length-2),f=t-i;return turbo[i].map((a,k)=>Math.round(a+(turbo[i+1][k]-a)*f))}
+let ctr=[0,0,0.55];
+function proj(p){let x=p[0]-ctr[0],y=p[1]-ctr[1],z=p[2]-ctr[2];const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),spp=Math.sin(pitch);
+let x1=x*cy-y*sy,y1=x*sy+y*cy;let y2=y1*cp-z*spp,z2=y1*spp+z*cp;const s=Math.min(W,H)*0.55*zoom;return [W/2+x1*s+pan[0],H/2-z2*s+pan[1],y2,s]}
+function A(){return D.anim[sp.value]}
+function tf(q,p){const c=Math.cos(q[2]),s=Math.sin(q[2]);const dx=p[0]-D.p0[0],dz=p[1]-D.p0[1];return [D.p0[0]+q[0]+c*dx-s*dz,D.p0[1]+q[1]+s*dx+c*dz]}
+let yielded=null;
+function line3(a,b,c,w){const p=proj(a),q=proj(b);g.strokeStyle=c;g.lineWidth=w*devicePixelRatio;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}
+function wheel(c2,y,r,xw){const pts=[];for(let k=0;k<=48;k++){const t=2*Math.PI*k/48;let x=c2[0]+r*Math.cos(t),z=c2[1]+r*Math.sin(t);x=Math.min(x,xw);z=Math.max(z,0);pts.push(proj([x,y,z]))}
+g.strokeStyle='rgba(40,40,45,1)';g.lineWidth=0.11*pts[0][3]*0.6;g.beginPath();pts.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+g.strokeStyle='rgba(150,150,160,.9)';g.lineWidth=2*devicePixelRatio;g.beginPath();
+for(let k=0;k<=48;k++){const t=2*Math.PI*k/48;const p=proj([c2[0]+0.6*r*Math.cos(t),y,c2[1]+0.6*r*Math.sin(t)]);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke()}
+function draw(){if(!W)return;const an=A(),F=an.frames[fi],q=F.q;ctr=[an.xw-0.75,0,0.55];
+if(!yielded||yielded.length!==D.el.length)yielded=new Array(D.el.length).fill(false);
+g.fillStyle='#15171c';g.fillRect(0,0,W,H);
+g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=1;
+for(let x=-2.5;x<=0.01;x+=0.25){line3([an.xw+x,-0.6,0],[an.xw+x,0.6,0],'rgba(255,255,255,.07)',1)}
+for(let y=-0.6;y<=0.61;y+=0.2){line3([an.xw-2.5,y,0],[an.xw,y,0],'rgba(255,255,255,.07)',1)}
+const wc=[[an.xw,-0.7,0],[an.xw,0.7,0],[an.xw,0.7,1.4],[an.xw,-0.7,1.4]].map(proj);
+g.fillStyle='rgba(120,120,130,.35)';g.beginPath();wc.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();
+const P=D.X.map((x,i)=>{const p2=tf(q,[x[0]-q[3]*D.w[i],x[2]]);return [p2[0],x[1],p2[1]]});
+let fmax=0;for(let k=0;k<=fi;k++)fmax=Math.max(fmax,an.frames[k].F);yielded=D.vmN.map(v=>v*fmax>D.Sy);
+const segs=D.el.map(([i,j],e)=>{const a=proj(P[i]),b=proj(P[j]);const s=D.vmN[e]*F.F;return {e,a,b,z:(a[2]+b[2])/2,w:2*D.r[e]*a[3],s}});
+wheel(F.ra,0,D.Rw,99);wheel(F.fa,0,D.Rw,an.xw);
+for(const s of [-1,1]){line3([F.hd[0],s*0.09,F.hd[1]],[F.fa[0],s*0.09,F.fa[1]],'rgba(210,210,220,.9)',7);
+ line3([F.pv[0],s*0.11,F.pv[1]],[F.ra[0],s*0.11,F.ra[1]],'rgba(160,160,170,.9)',7)}
+line3([F.sA[0],0,F.sA[1]],[F.sS[0],0,F.sS[1]],'rgba(220,80,220,.9)',8);
+const items=segs.map(x=>({k:'s',z:x.z,o:x}));
+F.body.forEach((Wp,pi)=>{const pr=D.parts[pi],hw=pr.hw,n=Wp.length;
+ const A_=Wp.map(p=>proj([p[0],hw,p[1]])),B_=Wp.map(p=>proj([p[0],-hw,p[1]]));
+ const avg=a=>a.reduce((t,p)=>t+p[2],0)/a.length;
+ items.push({k:'f',z:avg(A_),o:{P:A_,c:pr.c,sh:1.0}});items.push({k:'f',z:avg(B_),o:{P:B_,c:pr.c,sh:1.0}});
+ for(let k=0;k<n;k++){const Q=[A_[k],A_[(k+1)%n],B_[(k+1)%n],B_[k]];items.push({k:'f',z:avg(Q),o:{P:Q,c:pr.c,sh:0.75}})}});
+items.sort((p,q)=>q.z-p.z);g.lineCap='round';
+function shade(hex,f){const v=parseInt(hex.slice(1),16);return `rgba(${(v>>16&255)*f|0},${(v>>8&255)*f|0},${(v&255)*f|0},0.82)`}
+for(const it of items){if(it.k==='f'){const f=it.o;g.fillStyle=shade(f.c,f.sh);g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=0.7;
+ g.beginPath();f.P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.stroke();continue}
+const s=it.o;const c=col(Math.min(s.s,D.Sy)/D.Sy);g.strokeStyle=`rgb(${c[0]*.55|0},${c[1]*.55|0},${c[2]*.55|0})`;g.lineWidth=s.w+2;
+g.beginPath();g.moveTo(s.a[0],s.a[1]);g.lineTo(s.b[0],s.b[1]);g.stroke();g.strokeStyle=`rgb(${c})`;g.lineWidth=s.w;g.stroke();
+if(yielded[s.e]){g.setLineDash([3,4]);g.strokeStyle='#000';g.lineWidth=1.5;g.stroke();g.setLineDash([])}}
+const past=F.rd[0]>an.xw-0.05;g.globalAlpha=past?0.25:1;const rp=proj([F.rd[0],0,F.rd[1]+0.25]);g.fillStyle='#f4a261';g.beginPath();g.arc(rp[0],rp[1],0.11*rp[3],0,7);g.fill();
+line3([F.rd[0],0,F.rd[1]-0.2],[F.rd[0],0,F.rd[1]+0.14],'#e76f51',14);g.globalAlpha=1;
+document.getElementById('tv').textContent=F.t.toFixed(1);tt.max=an.frames.length-1;tt.value=fi;
+const ny=yielded.filter(x=>x).length;
+document.getElementById('info').innerHTML=`<b>chassis decel</b> ${F.a.toFixed(1)} g<br><b>frame head force</b> ${(F.F/1e3).toFixed(1)} kN<br>`+
+`<b>frame crush</b> ${(q[3]*1e3).toFixed(1)} mm<br><b>rider</b> ${F.on?'braced on bike':'<span style="color:#ff8a65">separated - flying forward</span>'+(F.rd[0]>an.xw-0.05?' <i>(rider-wall impact not modelled)</i>':'')}<br>`+
+`<b>tube elements yielded so far</b> ${ny} / ${D.el.length}`;}
+function tick(ts){if(playing){if(last!==null){tacc+=(ts-last)*(+document.getElementById('slow').value);const an=A();
+while(tacc>=2&&fi<an.frames.length-1){fi++;tacc-=2}if(fi>=an.frames.length-1)playing=false}last=ts;draw()}else last=null;requestAnimationFrame(tick)}
+document.getElementById('play').onclick=()=>{playing=!playing;if(fi>=A().frames.length-1){fi=0;yielded=null}document.getElementById('play').innerHTML=playing?'&#10074;&#10074; pause':'&#9654; play'};
+document.getElementById('rst').onclick=()=>{fi=0;yielded=null;draw()};
+tt.oninput=()=>{const n=+tt.value;if(n<fi)yielded=null;fi=n;if(!yielded){const keep=fi;for(fi=0;fi<keep;fi++)draw()}draw()};
+sp.onchange=()=>{fi=0;yielded=null;draw()};
+let drag=null;cv.addEventListener('mousedown',e=>drag={x:e.clientX,y:e.clientY,b:e.button,s:e.shiftKey});addEventListener('mouseup',()=>drag=null);
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('mousemove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+if(drag.b===2||drag.s){pan[0]+=dx*devicePixelRatio;pan[1]+=dy*devicePixelRatio}else{yaw-=dx*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+dy*.008))}draw()});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom*=Math.exp(-e.deltaY*.001);draw()},{passive:false});
+cv.addEventListener('dblclick',()=>{yaw=-.9;pitch=.3;zoom=.85;pan=[0,0];draw()});
+rs();requestAnimationFrame(tick);
+</script></body></html>

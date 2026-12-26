@@ -1,2 +1,9 @@
 __pycache__/
 .pytest_cache/
+figures/*
+!figures/.gitkeep
+results/crash_dynamics.json
+results/side_impact.json
+3d/*.vtk
+calculix/*
+!calculix/*.inp

@@ -1,0 +1,102 @@
+Dim swApp As Object
+Dim Part As Object
+Dim sm As Object
+
+Sub main()
+Set swApp = Application.SldWorks
+Set Part = swApp.NewDocument(swApp.GetUserPreferenceStringValue(8), 0, 0, 0)
+Set sm = Part.SketchManager
+sm.AddToDB = True
+
+sm.Insert3DSketch True
+sm.CreateLine 1.15915, 0.65775, -0.00000, 1.09814, 0.79478, -0.00000
+sm.Insert3DSketch True
+Part.FeatureByPositionReverse(0).Name = "SK_head_56x4.0"
+
+sm.Insert3DSketch True
+sm.CreateLine 1.09814, 0.79478, -0.00000, 0.86000, 0.80000, -0.10500
+sm.CreateLine 1.09814, 0.79478, -0.00000, 0.86000, 0.80000, 0.10500
+sm.CreateLine 1.15915, 0.65775, -0.00000, 0.93000, 0.52000, -0.10000
+sm.CreateLine 1.15915, 0.65775, -0.00000, 0.93000, 0.52000, 0.10000
+sm.CreateLine 0.86000, 0.80000, -0.10500, 0.62000, 0.76000, -0.12000
+sm.CreateLine 0.86000, 0.80000, 0.10500, 0.62000, 0.76000, 0.12000
+sm.CreateLine 0.93000, 0.52000, -0.10000, 0.72000, 0.45000, -0.11500
+sm.CreateLine 0.93000, 0.52000, 0.10000, 0.72000, 0.45000, 0.11500
+sm.CreateLine 0.62000, 0.76000, -0.12000, 0.58000, 0.56000, -0.12000
+sm.CreateLine 0.62000, 0.76000, 0.12000, 0.58000, 0.56000, 0.12000
+sm.Insert3DSketch True
+Part.FeatureByPositionReverse(0).Name = "SK_rail_28x1.5"
+
+sm.Insert3DSketch True
+sm.CreateLine 1.15915, 0.65775, -0.00000, 0.86000, 0.80000, -0.10500
+sm.CreateLine 1.15915, 0.65775, -0.00000, 0.86000, 0.80000, 0.10500
+sm.CreateLine 0.86000, 0.80000, -0.10500, 0.93000, 0.52000, -0.10000
+sm.CreateLine 0.86000, 0.80000, 0.10500, 0.93000, 0.52000, 0.10000
+sm.CreateLine 0.86000, 0.80000, -0.10500, 0.72000, 0.45000, -0.11500
+sm.CreateLine 0.86000, 0.80000, 0.10500, 0.72000, 0.45000, 0.11500
+sm.CreateLine 0.62000, 0.76000, -0.12000, 0.72000, 0.45000, -0.11500
+sm.CreateLine 0.62000, 0.76000, 0.12000, 0.72000, 0.45000, 0.11500
+sm.CreateLine 0.72000, 0.45000, -0.11500, 0.58000, 0.56000, -0.12000
+sm.CreateLine 0.72000, 0.45000, 0.11500, 0.58000, 0.56000, 0.12000
+sm.Insert3DSketch True
+Part.FeatureByPositionReverse(0).Name = "SK_brace_22x1.5"
+
+sm.Insert3DSketch True
+sm.CreateLine 0.72000, 0.45000, -0.11500, 0.56000, 0.36000, -0.11500
+sm.CreateLine 0.72000, 0.45000, 0.11500, 0.56000, 0.36000, 0.11500
+sm.CreateLine 0.58000, 0.56000, -0.12000, 0.56000, 0.36000, -0.11500
+sm.CreateLine 0.58000, 0.56000, 0.12000, 0.56000, 0.36000, 0.11500
+sm.Insert3DSketch True
+Part.FeatureByPositionReverse(0).Name = "SK_plate_35x3.0"
+
+sm.Insert3DSketch True
+sm.CreateLine 0.86000, 0.80000, -0.10500, 0.86000, 0.80000, 0.10500
+sm.CreateLine 0.62000, 0.76000, -0.12000, 0.62000, 0.76000, 0.12000
+sm.CreateLine 0.58000, 0.56000, -0.12000, 0.58000, 0.56000, 0.12000
+sm.Insert3DSketch True
+Part.FeatureByPositionReverse(0).Name = "SK_cross_25x2.0"
+
+sm.Insert3DSketch True
+sm.CreateLine 0.56000, 0.36000, -0.11500, 0.56000, 0.36000, 0.11500
+sm.Insert3DSketch True
+Part.FeatureByPositionReverse(0).Name = "SK_spindle_30x4.0"
+
+sm.Insert3DSketch True
+sm.CreateLine 0.62000, 0.76000, -0.12000, 0.38000, 0.64000, -0.00000
+sm.CreateLine 0.62000, 0.76000, 0.12000, 0.38000, 0.64000, -0.00000
+sm.CreateLine 0.58000, 0.56000, -0.12000, 0.38000, 0.64000, -0.00000
+sm.CreateLine 0.58000, 0.56000, 0.12000, 0.38000, 0.64000, -0.00000
+sm.Insert3DSketch True
+Part.FeatureByPositionReverse(0).Name = "SK_bracket_30x3.0"
+
+sm.Insert3DSketch True
+sm.CreateLine 0.62000, 0.76000, -0.12000, 0.30000, 0.80000, -0.09000
+sm.CreateLine 0.62000, 0.76000, 0.12000, 0.30000, 0.80000, 0.09000
+sm.CreateLine 0.30000, 0.80000, -0.09000, 0.00000, 0.86000, -0.08500
+sm.CreateLine 0.30000, 0.80000, 0.09000, 0.00000, 0.86000, 0.08500
+sm.CreateLine 0.00000, 0.86000, -0.08500, -0.12000, 0.86000, -0.07000
+sm.CreateLine 0.00000, 0.86000, 0.08500, -0.12000, 0.86000, 0.07000
+sm.CreateLine 0.58000, 0.56000, -0.12000, 0.00000, 0.86000, -0.08500
+sm.CreateLine 0.58000, 0.56000, 0.12000, 0.00000, 0.86000, 0.08500
+sm.CreateLine 0.58000, 0.56000, -0.12000, 0.30000, 0.80000, -0.09000
+sm.CreateLine 0.58000, 0.56000, 0.12000, 0.30000, 0.80000, 0.09000
+sm.CreateLine 0.30000, 0.80000, -0.09000, 0.30000, 0.80000, 0.09000
+sm.CreateLine 0.00000, 0.86000, -0.08500, 0.00000, 0.86000, 0.08500
+sm.CreateLine -0.12000, 0.86000, -0.07000, -0.12000, 0.86000, 0.07000
+sm.Insert3DSketch True
+Part.FeatureByPositionReverse(0).Name = "SK_sub_22x1.5"
+
+sm.Insert3DSketch True
+sm.CreateLine 0.56000, 0.36000, -0.11500, 0.50000, 0.33000, -0.17000
+sm.CreateLine 0.56000, 0.36000, 0.11500, 0.50000, 0.33000, 0.17000
+sm.CreateLine 0.58000, 0.56000, -0.12000, 0.50000, 0.33000, -0.17000
+sm.CreateLine 0.58000, 0.56000, 0.12000, 0.50000, 0.33000, 0.17000
+sm.CreateLine 0.56000, 0.36000, -0.11500, 0.30000, 0.42000, -0.16000
+sm.CreateLine 0.56000, 0.36000, 0.11500, 0.30000, 0.42000, 0.16000
+sm.CreateLine 0.58000, 0.56000, -0.12000, 0.30000, 0.42000, -0.16000
+sm.CreateLine 0.58000, 0.56000, 0.12000, 0.30000, 0.42000, 0.16000
+sm.Insert3DSketch True
+Part.FeatureByPositionReverse(0).Name = "SK_peg_25x4.0"
+sm.AddToDB = False
+Part.ViewZoomtofit2
+End Sub

@@ -1,0 +1,5 @@
+case,braking_g,front_wheel_N,fork_N,upper_bearing_N,lower_bearing_N,shock_N,highest_stress_MPa,safety_factor,largest_displacement_mm,most_loaded_tube
+"standing, one person",0.0,1120,826,1327,1885,2448,31.1,11.43,0.168,HB-D1_L
+"standing, two people and luggage",0.0,1194,893,1425,2030,4415,34.0,10.45,0.138,HB-D1_R
+"hard braking, one person",1.0,2315,2783,7165,8713,-330,71.5,4.96,0.226,HB-D1_L
+"hard braking, two people and luggage",1.01,3169,3956,10266,12530,-153,101.5,3.5,0.321,HB-D1_R
